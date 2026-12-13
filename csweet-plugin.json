@@ -1,0 +1,303 @@
+{
+  "$schema": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Sdk/main/schemas/csweet-plugin.v2.schema.json",
+  "manifestVersion": "2.0",
+  "kind": "agent",
+  "rolePolicy": {
+    "baseType": "manager",
+    "profile": "manager.v1",
+    "declaredRoleKeys": [
+      "manager",
+      "series-producer"
+    ],
+    "specializationKeys": [
+      "educational-shorts",
+      "editorial-production"
+    ]
+  },
+  "id": "com.csweet.series-producer",
+  "name": "Series Producer",
+  "version": "0.3.1",
+  "publisher": {
+    "id": "com.csweet",
+    "name": "C-Sweet"
+  },
+  "runtime": {
+    "type": "dotnet-project",
+    "projectPath": "src/CSweet.Agent.SeriesProducer/CSweet.Agent.SeriesProducer.csproj",
+    "targetFramework": "net10.0",
+    "defaultActivationMode": "OnDemand",
+    "defaultTickFrequencySeconds": 300,
+    "supportsMultipleInstallations": true,
+    "maximumConcurrentJobs": 1
+  },
+  "protocol": {
+    "minimumVersion": "2.0",
+    "maximumVersion": "2.x"
+  },
+  "provides": [
+    {
+      "name": "assistant.converse.v1",
+      "description": "Plan a week, review a sourced script, prepare private video cuts and record owner-reported releases.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 120,
+      "idempotency": "work-item"
+    },
+    {
+      "name": "agent.configuration.describe.v1",
+      "description": "Describe or update company-approved reasoning settings through native configuration controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "work-item",
+      "riskClass": "standard"
+    },
+    {
+      "name": "agent.configuration.update.v1",
+      "description": "Describe or update company-approved reasoning settings through native configuration controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "settings"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "executionTimeoutSeconds": 30,
+      "idempotency": "work-item",
+      "riskClass": "standard"
+    }
+  ],
+  "requires": [
+    {
+      "name": "platform.organization.snapshot.read.v1",
+      "scope": "organization",
+      "purpose": "Check the current human CEO.",
+      "modelVisible": false
+    },
+    {
+      "name": "communication.chat.read.v1",
+      "scope": "organization",
+      "purpose": "Verify the private source message and its attachments.",
+      "modelVisible": false
+    },
+    {
+      "name": "communication.message.send.v1",
+      "scope": "organization",
+      "purpose": "Return private video previews to the requesting conversation.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.agent-operating-state.read.v1",
+      "scope": "organization",
+      "purpose": "Recover episode decisions, jobs and receipts.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.agent-operating-state.write.v1",
+      "scope": "organization",
+      "purpose": "Save episode scripts, approvals and production progress.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.artifact.create.v1",
+      "scope": "organization",
+      "purpose": "Export a slate, script or release checklist for review.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.llm.chat-stream.v1",
+      "scope": "organization",
+      "purpose": "Propose editorial ideas, write scripts and draft answers.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.media-provider.catalog.read.v1",
+      "scope": "organization",
+      "purpose": "Generate and deliver media in authorized conversations and assigned projects.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.media-job.request.v1",
+      "scope": "organization",
+      "purpose": "Generate and deliver media in authorized conversations and assigned projects.",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.media-job.read.v1",
+      "scope": "organization",
+      "purpose": "Generate and deliver media in authorized conversations and assigned projects.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.delegation.create.v1",
+      "scope": "organization",
+      "purpose": "Route and recover editorial reviews using tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.delegation.read.v1",
+      "scope": "organization",
+      "purpose": "Route and recover editorial reviews using tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.delegation.respond.v1",
+      "scope": "organization",
+      "purpose": "Route and recover editorial reviews using tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.delegation.publish.v1",
+      "scope": "organization",
+      "purpose": "Route and recover editorial reviews using tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.tracking.pending.v1",
+      "scope": "organization",
+      "purpose": "Route and recover editorial reviews using tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.tracking.read.v1",
+      "scope": "organization",
+      "purpose": "Route and recover editorial reviews using tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "work.tracking.processed.v1",
+      "scope": "organization",
+      "purpose": "Route and recover editorial reviews using tracked work.",
+      "modelVisible": false
+    },
+    {
+      "name": "creator.media.captions.v1",
+      "scope": "organization",
+      "purpose": "Create caption tracks for both approved audiences.",
+      "modelVisible": false
+    },
+    {
+      "name": "creator.tiktok.prepare.v1",
+      "scope": "organization",
+      "purpose": "Check the adult TikTok handoff against the approved cut.",
+      "modelVisible": false
+    },
+    {
+      "name": "web.research.search.v1",
+      "purpose": "Find sources for an approved subject.",
+      "scope": "organization",
+      "modelVisible": false
+    },
+    {
+      "name": "web.research.read.v1",
+      "purpose": "Compare public explanations.",
+      "scope": "organization",
+      "modelVisible": false
+    },
+    {
+      "name": "web.fetch.v1",
+      "purpose": "Read public evidence through the protected web proxy.",
+      "scope": "organization",
+      "modelVisible": false
+    },
+    {
+      "name": "generative-art.storyboard.v1",
+      "purpose": "Commission an original storyboard for review.",
+      "scope": "organization",
+      "modelVisible": false
+    },
+    {
+      "name": "platform.media-asset.reference.v1",
+      "purpose": "Inspect sampled frames of the approved local master.",
+      "scope": "organization",
+      "modelVisible": false
+    }
+  ],
+  "events": {
+    "subscribes": [
+      "com.csweet.user.message.received.v1",
+      "com.csweet.agent.attention.review-due.v1",
+      "com.csweet.media-job.completed.v1",
+      "com.csweet.work.tracking.changed.v1"
+    ]
+  },
+  "configuration": [
+    {
+      "key": "llmProviderId",
+      "type": "provider",
+      "label": "Reasoning service",
+      "required": true,
+      "secret": false
+    },
+    {
+      "key": "llmModel",
+      "type": "model",
+      "label": "Reasoning model",
+      "required": true,
+      "secret": false
+    }
+  ],
+  "credentials": [],
+  "webAccess": {
+    "mode": "AllPublic",
+    "purpose": "Read and compare public educational sources for a chosen episode.",
+    "rules": []
+  },
+  "ui": [],
+  "catalog": {
+    "summary": "Produce a daily educational series and prepare reviewed YouTube Shorts and TikTok packages.",
+    "longDescription": "Plan a week of short lessons. Review scripts with sources, create vertical video, adapt timed captions, prepare private release checklists and turn redacted audience questions into follow-up ideas.",
+    "accentColor": "#5945BB",
+    "category": "Marketing",
+    "role": {
+      "key": "series-producer",
+      "name": "Series Producer"
+    },
+    "license": {
+      "spdxId": "MIT"
+    },
+    "iconUrls": [],
+    "roleAliases": [
+      "Showrunner",
+      "Content Producer"
+    ],
+    "keywords": [
+      "education",
+      "shorts",
+      "series",
+      "creator",
+      "video"
+    ],
+    "documentationUrl": "README.md"
+  },
+  "documentTools": {
+    "optional": [
+      "creator.slate.v1",
+      "creator.shots.v1",
+      "creator.delivery.v1"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CSweet.Agent.SeriesProducer/CSweet.Agent.SeriesProducer.csproj" />
+  <Project Path="tests/CSweet.Agent.SeriesProducer.Tests/CSweet.Agent.SeriesProducer.Tests.csproj" />
+</Solution>

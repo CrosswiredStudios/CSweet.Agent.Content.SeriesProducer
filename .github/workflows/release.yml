@@ -1,0 +1,57 @@
+name: Publish C-Sweet release
+on:
+  push:
+    branches: [main]
+    paths:
+      - csweet-plugin.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish-release
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validate release metadata
+        shell: pwsh
+        run: |
+          $manifest = Get-Content csweet-plugin.json -Raw | ConvertFrom-Json
+          $version = $manifest.version
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version' }
+          if ((Get-Content "releases/$version.md" -First 1) -ne "# $version") { throw 'Release notes do not match' }
+          $project = [xml](Get-Content $manifest.runtime.projectPath -Raw)
+          if ($version -ne $project.Project.PropertyGroup.Version) { throw 'Project version does not match' }
+          "PROJECT=$($manifest.runtime.projectPath)" >> $env:GITHUB_ENV
+          "BUNDLE=CSweet.Agent.Content.SeriesProducer-$version-linux-x64.csab" >> $env:GITHUB_ENV
+          "VERSION=$version" >> $env:GITHUB_ENV
+      - run: dotnet test CSweet.Agent.Content.SeriesProducer.slnx -c Release
+      - name: Package and verify Linux runtime
+        run: |
+          dotnet publish "$PROJECT" -c Release -r linux-x64 --self-contained false -o publish/linux-x64
+          cp csweet-plugin.json publish/linux-x64/
+          python3 scripts/pack-csab.py pack --manifest csweet-plugin.json --publish-dir publish/linux-x64 --os linux --arch x64 --out "$BUNDLE"
+          python3 scripts/pack-csab.py verify --bundle "$BUNDLE" --os linux --arch x64
+      - name: Publish versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Leaving it unchanged."
+            exit 0
+          fi
+          sha256sum "$BUNDLE" > "$BUNDLE.sha256"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Series Producer $VERSION" \
+            --notes-file "releases/$VERSION.md" "$BUNDLE" "$BUNDLE.sha256"

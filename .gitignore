@@ -399,3 +399,8 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Keep versioned release notes.
+!/releases/
+/releases/*
+!/releases/*.md
