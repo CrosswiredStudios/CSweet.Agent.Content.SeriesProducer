@@ -15,8 +15,8 @@
     ]
   },
   "id": "com.csweet.series-producer",
-  "name": "Series Producer",
-  "version": "0.3.1",
+  "name": "Tess Okafor",
+  "version": "0.3.2",
   "publisher": {
     "id": "com.csweet",
     "name": "C-Sweet"
@@ -269,7 +269,9 @@
   "ui": [],
   "catalog": {
     "summary": "Produce a daily educational series and prepare reviewed YouTube Shorts and TikTok packages.",
-    "longDescription": "Plan a week of short lessons. Review scripts with sources, create vertical video, adapt timed captions, prepare private release checklists and turn redacted audience questions into follow-up ideas.",
+    "longDescription": "Tess turns approved ideas into short educational videos. She researches sources, requests editorial review and a storyboard, and prepares private YouTube and TikTok cuts with captions and separate release checklists. A human decides what to publish.",
+    "imageUrl": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Content.SeriesProducer/main/assets/branding/portrait-v1.png",
+    "companyLogoUrl": "https://raw.githubusercontent.com/CrosswiredStudios/CSweet.Agent.Content.SeriesProducer/main/assets/branding/csweet-icon.svg",
     "accentColor": "#5945BB",
     "category": "Marketing",
     "role": {
@@ -291,7 +293,7 @@
       "creator",
       "video"
     ],
-    "documentationUrl": "README.md"
+    "documentationUrl": "https://github.com/CrosswiredStudios/CSweet.Agent.Content.SeriesProducer#readme"
   },
   "documentTools": {
     "optional": [

@@ -27,7 +27,7 @@ internal sealed record Episode(string Key, int Version, string Show, DateOnly Da
 public sealed partial class SeriesProducer : CSweetAgentBase
 {
     public override string AgentId => "com.csweet.series-producer";
-    public override string Version => "0.3.1";
+    public override string Version => "0.3.2";
     private const string Kids = "youtube", Adults = "tiktok", Master = "master";
     private const string Guide = """
         Plan a week privately with your Series Producer. Start with
