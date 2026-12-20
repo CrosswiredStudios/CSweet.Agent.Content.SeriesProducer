@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using CSweet.Agent.SDK;
 using CSweet.WorkManagement.Contracts;
 
@@ -11,6 +9,15 @@ internal sealed record EditorialCheck(Guid Request, Guid Reviewer, string Name,
 public sealed partial class SeriesProducer
 {
     private static string Packet(Episode e) => "Editorial review v1\n" + Board(e);
+    private const int ReasonLimit = 500;
+    private static string Header(string packet,string verdict) => $"Editorial v1 {Hash(packet)} {verdict}";
+    private static string ReviewRequirements(string packet) =>
+        "Review this lesson against the supplied facts, audience and safety criteria. " +
+        "Complete the delegation with exactly two lines separated by LF. Copy one of these first lines exactly. " +
+        "If clear use \"" + Header(packet,"clear") + "\". If changes are needed use \"" + Header(packet,"revise") +
+        $"\". Line two must be a nonblank reason of at most {ReasonLimit} characters without control characters. " +
+        "Do not include quotes, markup or extra lines. Neither decision authorizes publication.";
+
     private static string ReviewStatus(Episode e) => e.Check switch
     {
         null => $"Review {e.Code} | exact reviewer employee name   or   Review {e.Code} | human | signed review note",
@@ -55,7 +62,7 @@ public sealed partial class SeriesProducer
         if (source.Id==Guid.Empty || source.ChatId!=s.Owner.Chat || source.SenderOrganizationUserId!=s.Owner.Self ||
             source.Content!=packet) return "Could not confirm the exact review packet.";
         var d=await p.Delegation.DelegateWithTrackingAsync(new(check.Reviewer,packet,
-            "Review this specific lesson against the supplied facts, audience and safety criteria.",
+            ReviewRequirements(packet),
             s.Owner.Chat,source.Id,$"series-review:{check.Request:N}",[s.Owner.Ceo]),token);
         check=check with { Delegation=d.Id,Source=source.Id };
         if (!Matches(s.Owner,e,check,d)) return "The review assignment could not be confirmed.";
@@ -78,10 +85,10 @@ public sealed partial class SeriesProducer
             throw new Guidance("Review needs attention. Check the tracked work, then revise to request a fresh review.");
         if ((d.ExecutionStatus ?? d.Status) is not ("ResultReady" or "Completed")) return state;
         var reports=d.Updates.Where(x=>x.Kind=="Completed" && x.DelegationId==id && x.WorkItemId==d.WorkItemId).ToArray();
-        var hash=Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Packet(e))));
+        var packet=Packet(e);
         if (reports.Length!=1 || reports[0].Summary.Split('\n') is not [var header,var reason] ||
-            !Line(reason,500) || header!=$"Editorial v1 {hash} clear" && header!=$"Editorial v1 {hash} revise")
-            throw new Guidance("The review does not match this script. Hold production.");
+            !Line(reason,ReasonLimit) || header!=Header(packet,"clear") && header!=Header(packet,"revise"))
+            throw new Guidance("The review does not match this script. Hold production and request a fresh review. " + ReviewRequirements(packet));
         check=check with {Clear=header.EndsWith(" clear",StringComparison.Ordinal),Reason=reason};
         return await Store(s.Platform,s.Owner.Key(e.Key),e with {Check=check,Sequence=s.Message.Sequence},
             state.Revision,$"verdict.{id:N}",token);
@@ -92,7 +99,7 @@ public sealed partial class SeriesProducer
     {
         // The SDK consumes tracking events before HandleEventAsync. Read the authoritative report
         // while it is still pending, with the attention callback as restart recovery.
-        if(update.Kind=="Completed" && update.Summary.StartsWith("Editorial v1 ",StringComparison.Ordinal))
+        if(update.Kind=="Completed" && update.DelegationId==d.Id && d.Instruction.StartsWith("Editorial review v1\n",StringComparison.Ordinal))
         {
             await Reconcile(context,null,token,d.Id);
             return $"{d.RecipientName} completed editorial review. Use Show with the episode code for the verdict.";
