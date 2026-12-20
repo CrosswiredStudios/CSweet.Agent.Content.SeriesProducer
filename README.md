@@ -2,7 +2,9 @@
 
 **Tess Okafor** · [C-Sweet agent release](https://github.com/CrosswiredStudios/CSweet.Agent.Content.SeriesProducer/releases/latest)
 
-Series Producer 0.3.2 keeps the existing agent ID and assembly name so the upgrade can recover the 0.1.0 episode state. Run a seven-day educational show from a private conversation with a human CEO. Choose a lesson, review the source and script, work with an artist, and prepare two distinct 24-second videos. This pilot addresses children aged 7–11 on YouTube and teachers or parents on TikTok. Develop DAY | reviewer name | optional updated brief researches the topic, commissions a tracked review and requests an artist storyboard. Approve the exact Produce command to enable local audio, infographic labels, visual review and both timed caption tracks. Manual Render still makes silent cuts. **The creator publishes in the destination app and handles the public conversation.** No social credentials or background publication are included.
+Series Producer 0.3.3 keeps the existing agent ID and assembly name so the upgrade can recover the 0.1.0 episode state. Run a seven-day educational show from a private conversation with a human CEO. Choose a lesson, review the source and script, work with an artist, and prepare two distinct 24-second videos. This pilot addresses children aged 7–11 on YouTube and teachers or parents on TikTok. Develop DAY | reviewer name | optional updated brief researches the topic, commissions a tracked review and requests an artist storyboard. Approve the exact Produce command to enable local audio, infographic labels, visual review and both timed caption tracks. Manual Render still makes silent cuts. **The creator publishes in the destination app and handles the public conversation.** No social credentials or background publication are included.
+
+[Version 0.3.3](releases/0.3.3.md) · Tracked reviews supply both exact script-bound verdict headers, the line separator and reason constraints. Production still requires a verified decision from the assigned reviewer.
 
 ## Set up the team
 
