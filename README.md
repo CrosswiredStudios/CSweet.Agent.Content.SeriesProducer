@@ -1,5 +1,7 @@
 # Series Producer
 
+[Version 0.4.0](releases/0.4.0.md) uses SDK 5.80.0 for shared ticket discussions and recovery within existing permissions.
+
 **Tess Okafor** · [C-Sweet agent release](https://github.com/CrosswiredStudios/CSweet.Agent.Content.SeriesProducer/releases/latest)
 
 Series Producer 0.3.3 keeps the existing agent ID and assembly name so the upgrade can recover the 0.1.0 episode state. Run a seven-day educational show from a private conversation with a human CEO. Choose a lesson, review the source and script, work with an artist, and prepare two distinct 24-second videos. This pilot addresses children aged 7–11 on YouTube and teachers or parents on TikTok. Develop DAY | reviewer name | optional updated brief researches the topic, commissions a tracked review and requests an artist storyboard. Approve the exact Produce command to enable local audio, infographic labels, visual review and both timed caption tracks. Manual Render still makes silent cuts. **The creator publishes in the destination app and handles the public conversation.** No social credentials or background publication are included.
